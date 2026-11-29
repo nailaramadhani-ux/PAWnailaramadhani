@@ -17,6 +17,39 @@
             url: './profil/index.html',
             fileName: '',
             fileData: ''
+        },
+        {
+            id: 'task-pertemuan-6',
+            meeting: 6,
+            title: 'Membuat aplikasi web sederhana',
+            description: 'aplikasi web sederhana untuk mengelola daftar tugas kuliah',
+            status: 'done',
+            method: 'link',
+            url: 'https://paw-naila-r.vercel.app/',
+            fileName: '',
+            fileData: ''
+        },
+        {
+            id: 'task-pertemuan-7',
+            meeting: 7,
+            title: 'Membuat aplikasi web sederhana menggunakan React',
+            description: 'Tema : Dashboard tugas kuliah',
+            status: 'done',
+            method: 'link',
+            url: 'https://dashboard-tugas-sage.vercel.app/',
+            fileName: '',
+            fileData: ''
+        },
+        {
+            id: 'task-pertemuan-8',
+            meeting: 8,
+            title: 'Membuat aplikasi web sederhana menggunakan React',
+            description: 'Tema : Daftar film',
+            status: 'done',
+            method: 'link',
+            url: 'https://screenly-green.vercel.app/',
+            fileName: '',
+            fileData: ''
         }
     ];
 
@@ -88,7 +121,15 @@
             if (!Array.isArray(parsed)) {
                 throw new Error('Invalid task storage format');
             }
-            return parsed;
+            const existingIds = new Set(parsed.map(item => item.id));
+            const merged = [...parsed];
+            INITIAL_TASKS.forEach(item => {
+                if (!existingIds.has(item.id)) {
+                    merged.push({ ...item });
+                }
+            });
+            saveTasks(merged);
+            return merged;
         } catch {
             const fallback = INITIAL_TASKS.map(item => ({ ...item }));
             saveTasks(fallback);
